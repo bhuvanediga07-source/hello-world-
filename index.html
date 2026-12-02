@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="CampusPulse helps students report campus problems, support each other, and track fixes." />
+  <title>CampusPulse — Make campus better</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CampusPulse home"><span class="brand-mark">✳</span> Campus<span>Pulse</span></a>
+    <span class="top-note"><span class="live-dot"></span> Student-powered campus fixes</span>
+    <button class="button button-primary" id="open-report">＋ Report an issue</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR CAMPUS. YOUR VOICE.</p>
+        <h1>Small reports.<br /><span>Real change.</span></h1>
+        <p class="hero-description">Spot a problem? Log it, get support from other students, and make it harder for issues to be ignored.</p>
+        <button class="button button-light" id="hero-report">Report something →</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-symbol">✳</div><div class="float-card float-card-one">✓ <span>One step closer</span></div>
+        <div class="float-card float-card-two">↗ <span>Student voices count</span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Issue summary">
+      <article class="stat-card"><span class="stat-icon purple">◈</span><div><strong id="total-count">0</strong><span>Issues reported</span></div></article>
+      <article class="stat-card"><span class="stat-icon orange">↗</span><div><strong id="support-count">0</strong><span>Student upvotes</span></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><strong id="resolved-count">0</strong><span>Marked resolved</span></div></article>
+    </section>
+
+    <section class="issues-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COMMUNITY BOARD</p><h2>What needs fixing?</h2><p class="muted">Back the issues that matter. Every vote helps prioritize attention.</p></div>
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search issues..." aria-label="Search issues" /></label>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" aria-label="Filter issues">
+          <button class="filter active" data-filter="All">All issues <span id="all-count">0</span></button>
+          <button class="filter" data-filter="Infrastructure">Infrastructure</button>
+          <button class="filter" data-filter="Wi-Fi & Tech">Wi-Fi & Tech</button>
+          <button class="filter" data-filter="Safety">Safety</button>
+          <button class="filter" data-filter="Cleanliness">Cleanliness</button>
+          <button class="filter" data-filter="Other">Other</button>
+        </div>
+        <select id="sort" aria-label="Sort issues"><option value="popular">Most supported</option><option value="newest">Newest first</option><option value="urgent">Urgent first</option></select>
+      </div>
+      <div id="issue-list" class="issue-grid"></div>
+      <div id="empty-state" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No issues found</h3><p>Try another search, or be the first to report this problem.</p><button class="button button-primary" id="empty-report">＋ Report an issue</button></div>
+    </section>
+
+    <section class="bottom-cta"><div><p class="eyebrow">BETTER CAMPUS, TOGETHER</p><h2>See a problem? Start the solution.</h2><p>Clear reports help people act. Add useful details, stay respectful, and protect people's privacy.</p></div><button class="button button-primary" id="bottom-report">＋ Create a report</button></section>
+    <footer><a class="brand footer-brand" href="#">✳ Campus<span>Pulse</span></a><span>Built for students who want things to work better.</span><span class="demo-note">Demo mode · saved in this browser</span></footer>
+  </main>
+
+  <dialog id="report-dialog">
+    <form id="report-form">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT COUNT</p><h2>Report a campus issue</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <p class="muted">Stick to facts. Don't include private information about yourself or anyone else.</p>
+      <label class="field-label" for="issue-title">Short title <span>*</span></label>
+      <input id="issue-title" name="title" maxlength="80" required placeholder="e.g. Wi-Fi drops in Block B" />
+      <label class="field-label" for="issue-description">What's happening? <span>*</span></label>
+      <textarea id="issue-description" name="description" maxlength="500" required rows="4" placeholder="Where is it, when does it happen, and how does it affect students?"></textarea>
+      <div class="form-row">
+        <div><label class="field-label" for="issue-category">Category</label><select id="issue-category" name="category"><option>Infrastructure</option><option>Wi-Fi & Tech</option><option>Safety</option><option>Cleanliness</option><option>Other</option></select></div>
+        <div><label class="field-label" for="issue-urgency">Priority</label><select id="issue-urgency" name="urgency"><option value="Normal">Normal</option><option value="Urgent">Urgent</option></select></div>
+      </div>
+      <label class="field-label" for="issue-location">Location (optional)</label><input id="issue-location" name="location" maxlength="80" placeholder="e.g. Library, second floor" />
+      <p class="form-error hidden" id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-report">Cancel</button><button class="button button-primary" type="submit">Publish report ↗</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
